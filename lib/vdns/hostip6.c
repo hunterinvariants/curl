@@ -73,9 +73,6 @@ struct Curl_addrinfo *Curl_sync_getaddrinfo(struct Curl_easy *data,
   int error;
   char sbuf[12];
   char *sbufptr = NULL;
-#ifndef USE_RESOLVE_ON_IPS
-  char addrbuf[128];
-#endif
   int pf = PF_INET;
 
   if(dns_queries & CURL_DNSQ_AAAA)

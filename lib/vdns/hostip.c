@@ -313,8 +313,8 @@ static bool ipv6works(struct Curl_easy *data)
 }
 #endif /* USE_IPV6 */
 
-/* return true if the given address is a numerical address, either IPv4
-   or IPv6, aslo works on IPv6-disabled builds */
+/* return true if the given address is a numerical address, either IPv4 or
+   IPv6, also works on IPv6-disabled builds */
 bool Curl_is_ipaddr(const char *address)
 {
   char unused[16];

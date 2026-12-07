@@ -91,11 +91,9 @@ struct Curl_addrinfo *Curl_sync_getaddrinfo(struct Curl_easy *data,
    * The AI_NUMERICHOST must not be set to get synthesized IPv6 address from
    * an IPv4 address on iOS and macOS.
    */
-  if((curlx_inet_pton(PTON_V4, hostname, addrbuf) == 1) ||
-     (curlx_inet_pton(PTON_V6, hostname, addrbuf) == 1)) {
+  if(Curl_is_ipaddr(hostname))
     /* the given address is numerical only, prevent a reverse lookup */
     hints.ai_flags = AI_NUMERICHOST;
-  }
 #endif
 
   if(port) {

@@ -39,6 +39,13 @@ Supported formats are "PEM" and "DER", except with Schannel. OpenSSL and
 Schannel support "P12" for PKCS#12-encoded files. GnuTLS supports P12 starting
 with curl 8.11.0.
 
+Schannel on Windows desktop also accepts "P12-PERSIST". This explicitly
+allows curl to place the client private key in a temporary Windows user key
+container so that Schannel can open it during the handshake. curl attempts to
+remove the key when it releases the associated credentials. The key can
+remain on disk if removal fails or the process terminates abruptly. Use
+this type only when temporary private-key storage is acceptable.
+
 The application does not have to keep the string around after setting this
 option.
 
